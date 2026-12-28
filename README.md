@@ -4,6 +4,8 @@
 
 > Public starter v0.1.0. The full lab research system is under ongoing development. This repository is a deliberately portable implementation of its architecture; it contains no lab papers, private extracted knowledge, credentials or internal server configuration. It is not a claim that arbitrary papers can be converted into validated scientific code without review.
 
+**中文简介：** 把自己的领域论文放进本地 `workspace/papers/`，让 DSH 或其他支持 MCP 的 Agent 按论文阅读、提取概念与方法、去重归类、生成方法卡草案，再逐项封装和独立验证为可调用工具。以后用这些工具结合科研问题、数据和设计进行分析。这里是通用开放范式，不含任何课题组资料。[开箱流程与 Agent 任务说明](DOMAIN_BUILDER.md)。
+
 ## Why
 
 Researchers repeatedly spend time identifying suitable methods, checking data assumptions, implementing analysis, and interpreting results. A general LLM can help, but its calculations and citations may not be reproducible. Eco-Agent separates **model reasoning** from **deterministic execution** and captures source-grounded method knowledge as reusable contracts.
@@ -101,7 +103,15 @@ eco-agent run summary_statistics example_data.csv value
 ### 4. Integrate with your agent
 
 Run the MCP server in stdio mode: `python -m eco_agent.mcp_server`.
-Use [generic MCP config](examples/mcp-config.json) with an absolute workspace path and your venv's Python executable. For DSH, adapt [DSH MCP patch](examples/dsh-mcp.patch.yaml), set ECO_WORKSPACE and ECO_MCP_PYTHON; keep DSH as the main controller. The MCP server does not replace DSH, run an LLM or orchestrate the whole research process itself. The real stdio integration is tested independently, not the installed DSH CLI.
+Use [generic MCP config](examples/mcp-config.json) with an absolute workspace path and your venv's Python executable. For DSH, adapt [DSH MCP patch](examples/dsh-mcp.patch.yaml), set ECO_WORKSPACE and ECO_MCP_PYTHON; keep DSH as the main controller. Example launch (adapt the configured profile and environment variables to your DSH installation):
+
+```bash
+export ECO_WORKSPACE="$PWD/workspace"
+export ECO_MCP_PYTHON="$PWD/.venv/bin/python"
+dsh --profile YOUR_PROFILE --patch examples/dsh-mcp.patch.yaml
+```
+
+Use the environment-variable equivalents on Windows. Then give your host the [domain-builder prompt](DOMAIN_BUILDER.md). The MCP server does not replace DSH, run an LLM or orchestrate the whole research process itself. The real stdio integration is tested independently, not the installed DSH CLI.
 
 The contract is portable to other MCP clients; a downstream LangGraph workflow can manage specific dependency-aware analyses without adding a competing primary coordinator.
 
