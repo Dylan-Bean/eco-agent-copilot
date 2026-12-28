@@ -1,0 +1,14 @@
+{
+  "id": "example_candidate",
+  "status": "candidate",
+  "research_question": "",
+  "description": "",
+  "data_contract": {"inputs": [], "required_columns": [], "formats": []},
+  "selection_checks": [],
+  "assumptions": [],
+  "outputs": [],
+  "limitations": [],
+  "source_evidence": [{"paper_id": "", "page": 0, "quote": ""}],
+  "implementation": {"language": "Python or R", "module": "", "license": "", "upstream": ""},
+  "validation": {"independent_fixture": "", "expected": "", "test_status": "not_run"}
+}

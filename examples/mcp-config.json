@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "eco_agent": {
+      "command": "python",
+      "args": ["-m", "eco_agent.mcp_server"],
+      "env": {"ECO_WORKSPACE": "/absolute/path/to/private/workspace"}
+    }
+  }
+}

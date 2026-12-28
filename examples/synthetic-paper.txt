@@ -1,0 +1,3 @@
+Synthetic teaching manuscript, not a publication.
+Research question: How can researchers summarize a numerical measurement without making an inferential claim?
+Methods: We calculate descriptive summary statistics using finite numeric observations, excluding missing values. We report sample size, the number of missing entries, mean, median, and sample standard deviation. The results describe only the supplied observations, not causation.

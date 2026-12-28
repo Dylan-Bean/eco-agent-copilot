@@ -1,0 +1,23 @@
+# Example patch following the DSH stdio MCP client convention in the research project.
+# Adjust to your installed DSH version, and start DSH from the cloned repository.
+# ECO_WORKSPACE should point to the user's local, private workspace.
+- id: system-prompt
+  config:
+    personaSuffix: >-
+      Use eco_agent tools to index and read the user's papers. Extract narrative, concepts
+      and candidate methods with source pages and exact evidence quotes. Keep the whole
+      paper context, resume missing pages, merge candidates only after reading. Never describe
+      a candidate as executable. Draft an evidence-linked method card and identify the original\n      implementation, license, data contracts and independent validation before admission. Select only registered methods after validating input
+      data and design. Report actual tool receipts, uncertainty, and limitations.
+- insert:
+    - id: eco-agent-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: eco_agent
+        transport: stdio
+        command: !!js process.env.ECO_MCP_PYTHON || 'python3'
+        args: ['-m', 'eco_agent.mcp_server']
+        env:
+          ECO_WORKSPACE: !!js process.env.ECO_WORKSPACE
+        toolCallTimeoutMs: 35000
+        failOnStartupError: true

@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eco-agent-copilot-starter"
+version = "0.1.0"
+description = "Local-first paper-to-method framework and MCP tools for domain research copilots"
+requires-python = ">=3.11"
+dependencies = ["pypdf>=5,<8", "mcp>=1.19,<2"]
+
+[project.scripts]
+eco-agent = "eco_agent.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["eco_agent*"]
